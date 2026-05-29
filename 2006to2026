@@ -1,0 +1,24 @@
+# National Health Analytics Engine: Anxiety & Depression (2006–2026)
+
+## Project Overview
+This repository hosts a high-fidelity longitudinal data engine designed to track and model mental health service delivery and public health gaps in Costa Rica. The engine correlates multi-institutional datasets to distinguish between "Treated" patient populations and the "Speculated Untreated" population—a residual gap identified through institutional service volume and per-capita pharmaceutical distribution.
+
+## Institutional Pillars (Data Sources)
+Our model integrates data from four primary authorities to ensure absolute data sovereignty and institutional truth:
+
+*   **CCSS (Caja Costarricense de Seguro Social)**: Primary baseline for national health service volume, patient load statistics, and public clinical data.
+*   **IAFA (Instituto sobre Alcoholismo y Farmacodependencia)**: Specialized source for substance abuse and pharmacological recovery metrics.
+*   **Colegio de Profesionales en Psicología de Costa Rica (CPPCR)**: Expert oversight for psychological health prevalence, practitioner-reported trends, and clinical demand.
+*   **Ministerio de Salud**: Regulatory body providing the definitive per-capita pharmaceutical distribution data used to calculate the "Self-Medication Index" and model untreated trends.
+
+## Methodology
+The engine utilizes a 20-year retrospective analysis (2006–2026) to correlate diagnostic growth with institutional capacity.
+*   **Normalization**: Datasets are normalized to standard temporal scales to account for population shifts and evolving diagnostic criteria.
+*   **Residual Gap Analysis**: The "Untreated" line represents the delta between national prevalence estimates and institutional care coverage, further adjusted by Ministry-verified pharmaceutical consumption.
+*   **Weighting**: Institutional data is averaged annually, with CCSS records acting as the primary volume anchor, supported by the clinical specificity of the Colegio and IAFA records.
+
+## Repository Architecture
+*   `/data/raw/`: Original institutional datasets and primary source reports.
+*   `/data/processed/`: Normalized longitudinal calculations (2006–2026).
+*   `/scripts/`: Python-based normalization engine and ingestion protocols.
+*   `/visuals/`: Longitudinal visualization output (Treated [Verified] vs. Untreated [Speculated]).
